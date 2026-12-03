@@ -1,0 +1,102 @@
+{
+  "parts": [
+    {
+      "id": "A",
+      "required": [
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "id": "F",
+      "required": [
+        "F1"
+      ]
+    }
+  ],
+  "cold": [
+    {
+      "id": "c1",
+      "box": "X",
+      "unit": "legacy",
+      "boot": "u",
+      "kind": "door",
+      "at": 12
+    },
+    {
+      "id": "c2",
+      "box": "X",
+      "unit": "legacy",
+      "boot": "u",
+      "kind": "temp",
+      "at": 17,
+      "value": -3
+    },
+    {
+      "id": "c3",
+      "box": "Y",
+      "unit": "new",
+      "boot": "y",
+      "kind": "slot-out",
+      "at": 14,
+      "part": "A2"
+    }
+  ],
+  "station": [
+    {
+      "id": "h1",
+      "kind": "accepted",
+      "site": "hall-A",
+      "part": "A1",
+      "at": 13
+    },
+    {
+      "id": "h2",
+      "kind": "erected",
+      "site": "hall-A",
+      "part": "A1",
+      "at": 18
+    },
+    {
+      "id": "h3",
+      "kind": "request",
+      "site": "hall-B",
+      "part": "F1",
+      "at": 19
+    }
+  ],
+  "replacements": [
+    {
+      "id": "r1",
+      "part": "A2",
+      "alternative": "A3",
+      "asked": 20
+    }
+  ],
+  "exposure": [
+    {
+      "part": "A1",
+      "limit": 5
+    },
+    {
+      "part": "A2",
+      "limit": 8
+    },
+    {
+      "part": "F1",
+      "limit": 60
+    }
+  ],
+  "sealed": [
+    {
+      "box": "X",
+      "part": "A1",
+      "at": 7
+    },
+    {
+      "box": "Y",
+      "part": "A2",
+      "at": 7
+    }
+  ]
+}

@@ -95,7 +95,10 @@
           23,
           "box-physically-returned-empty",
           "depot",
-          "BX"
+          "BX",
+          {
+            "emptySlotSigned": "bx-slot23"
+          }
         ],
         [
           24,
@@ -140,7 +143,22 @@
           25,
           "box-physically-returned-empty",
           "depot",
-          "BX"
+          "BX",
+          {
+            "emptySlotSigned": "bx-slot25"
+          }
+        ],
+        [
+          25,
+          "new-box-temperature-recheck",
+          "depot",
+          "BX",
+          {
+            "inRange": true,
+            "appliesFrom": 25,
+            "validUntilBefore": 26,
+            "probe": "BX-p1"
+          }
         ],
         [
           25,
@@ -249,7 +267,13 @@
       24,
       "box-temperature-recheck",
       "depot",
-      "BX"
+      "BX",
+      {
+        "inRange": true,
+        "appliesFrom": 24,
+        "validUntilBefore": 25,
+        "probe": "BX-p1"
+      }
     ],
     [
       27,

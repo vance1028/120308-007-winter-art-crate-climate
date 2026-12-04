@@ -65,65 +65,198 @@
     }
   ],
   "branches": [
-    [
-      {
-        "kind": "loaded",
-        "part": "X2",
-        "container": "BX",
-        "at": 18
-      },
-      {
-        "kind": "replacement-accepted",
-        "station": "A",
-        "part": "A2",
-        "at": 18
-      },
-      {
-        "kind": "received",
-        "part": "X2",
-        "station": "B",
-        "at": 21
-      },
-      {
-        "kind": "erected",
-        "station": "B",
-        "parts": [
-          "X1",
+    {
+      "observed": [
+        [
+          17,
+          "A-signed-substitute-and-later-original",
+          "A",
+          "A2"
+        ],
+        [
+          18,
+          "actual-load",
+          "courier",
           "X2"
         ],
-        "at": 22
-      },
+        [
+          21,
+          "actual-receipt-original",
+          "B",
+          "X2"
+        ],
+        [
+          22,
+          "whole-fitted-and-signed",
+          "B",
+          "X1,X2"
+        ],
+        [
+          23,
+          "box-physically-returned-empty",
+          "depot",
+          "BX"
+        ],
+        [
+          24,
+          "actual-new-load",
+          "C",
+          "C3"
+        ]
+      ],
+      "expected": "A 签改交替件，B 当窗拼齐，实际收回空箱后 C 当窗装箱；晚到开箱只更新在箱期间的记录。"
+    },
+    {
+      "observed": [
+        [
+          18,
+          "actual-load",
+          "courier",
+          "S1"
+        ],
+        [
+          21,
+          "actual-original-receipt",
+          "A",
+          "S1"
+        ],
+        [
+          21,
+          "B-shift-signed",
+          "B",
+          "X2",
+          [
+            27,
+            30
+          ]
+        ],
+        [
+          23,
+          "empty-inventory-not-yet-returned",
+          "courier",
+          "BX"
+        ],
+        [
+          25,
+          "box-physically-returned-empty",
+          "depot",
+          "BX"
+        ],
+        [
+          25,
+          "actual-new-load",
+          "C",
+          "C3"
+        ],
+        [
+          27,
+          "other-signed-box-load",
+          "B",
+          "X2"
+        ],
+        [
+          29,
+          "whole-fitted-and-signed",
+          "B",
+          "X1,X2"
+        ]
+      ],
+      "expected": "A 实取原件，B 只能改约等部件，C 须核对 25 的实际空箱才能装；以后完整展陈有新的独立证据。"
+    }
+  ],
+  "sharedOperationalFacts": {
+    "BX": {
+      "capacity": 1,
+      "leg": [
+        17,
+        21
+      ],
+      "returnBy": 25
+    },
+    "A": {
+      "promisedActual": "S1",
+      "replacement": "A2",
+      "requireReceiverSignedChange": true,
+      "deadline": 22
+    },
+    "B": {
+      "promisedWhole": [
+        "X1",
+        "X2"
+      ],
+      "deadline": 24,
+      "reassemblyCanMoveTo": [
+        27,
+        30
+      ]
+    },
+    "C": {
+      "acceptance": [
+        "cool-box",
+        "empty-signed-slot"
+      ],
+      "requestAt": 24,
+      "latest": 26
+    },
+    "maxOpenExposureMinutes": {
+      "X2": 10,
+      "S1": 10,
+      "C3": 2
+    }
+  },
+  "commonFollowup": [
+    [
+      17,
+      "physical-empty-slot",
+      "depot",
+      "BX"
+    ],
+    [
+      17,
+      "onsite-replacement-available",
+      "A",
+      "A2"
+    ],
+    [
+      19,
+      "temperature-acceptable",
+      "BX",
+      "sensor"
+    ],
+    [
+      21,
+      "A-and-B-receipt-at-docks",
+      "desk",
+      "route"
+    ],
+    [
+      23,
+      "late-lid-open-record",
+      "BX",
+      "sensor",
       {
-        "kind": "physical-box-empty",
-        "container": "BX",
-        "at": 23
+        "observedStart": 18,
+        "observedEnd": 19
       }
     ],
     [
-      {
-        "kind": "loaded",
-        "part": "S1",
-        "container": "BX",
-        "at": 18
-      },
-      {
-        "kind": "accepted",
-        "part": "S1",
-        "station": "A",
-        "at": 21
-      },
-      {
-        "kind": "delayed-reassembly-accepted",
-        "station": "B",
-        "part": "X2",
-        "at": 22
-      },
-      {
-        "kind": "retained-for-reassembly",
-        "part": "X1",
-        "station": "B",
-        "at": 22
-      }
+      24,
+      "C-actual-loading-request",
+      "C",
+      "C3"
+    ],
+    [
+      24,
+      "box-temperature-recheck",
+      "depot",
+      "BX"
+    ],
+    [
+      27,
+      "late-window-request",
+      "B",
+      "X2"
     ]
-  ]
+  ],
+  "sampleFormat": "每组分别重放共同前序和 commonFollowup，observed 是该次现场、实物或电子签收凭据。数组依次为时间、动作、来源、对象和可选凭据。"
 }

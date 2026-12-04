@@ -1,0 +1,129 @@
+{
+  "slots": [
+    {
+      "id": "ready-slot",
+      "container": "BX",
+      "route": [
+        "A",
+        "B"
+      ],
+      "slots": 1,
+      "dispatch": [
+        17,
+        21
+      ]
+    },
+    {
+      "id": "whole-B",
+      "parts": [
+        "X1",
+        "X2"
+      ],
+      "deadline": 24,
+      "partialAllowed": false
+    },
+    {
+      "id": "single-A",
+      "parts": [
+        "S1"
+      ],
+      "deadline": 22,
+      "replacementAcceptedIfOnsite": true
+    }
+  ],
+  "prefix": [
+    {
+      "kind": "removed-from-box",
+      "part": "X1",
+      "container": "BX",
+      "at": 15
+    },
+    {
+      "kind": "b-station-received",
+      "part": "X1",
+      "at": 16
+    },
+    {
+      "kind": "physical-box-empty",
+      "container": "BX",
+      "at": 17
+    },
+    {
+      "kind": "physical-can-load",
+      "container": "BX",
+      "parts": [
+        "X2",
+        "S1"
+      ],
+      "at": 17
+    },
+    {
+      "kind": "alternative-showcase-available",
+      "part": "A2",
+      "at": 17,
+      "location": "A"
+    }
+  ],
+  "branches": [
+    [
+      {
+        "kind": "loaded",
+        "part": "X2",
+        "container": "BX",
+        "at": 18
+      },
+      {
+        "kind": "replacement-accepted",
+        "station": "A",
+        "part": "A2",
+        "at": 18
+      },
+      {
+        "kind": "received",
+        "part": "X2",
+        "station": "B",
+        "at": 21
+      },
+      {
+        "kind": "erected",
+        "station": "B",
+        "parts": [
+          "X1",
+          "X2"
+        ],
+        "at": 22
+      },
+      {
+        "kind": "physical-box-empty",
+        "container": "BX",
+        "at": 23
+      }
+    ],
+    [
+      {
+        "kind": "loaded",
+        "part": "S1",
+        "container": "BX",
+        "at": 18
+      },
+      {
+        "kind": "accepted",
+        "part": "S1",
+        "station": "A",
+        "at": 21
+      },
+      {
+        "kind": "delayed-reassembly-accepted",
+        "station": "B",
+        "part": "X2",
+        "at": 22
+      },
+      {
+        "kind": "retained-for-reassembly",
+        "part": "X1",
+        "station": "B",
+        "at": 22
+      }
+    ]
+  ]
+}

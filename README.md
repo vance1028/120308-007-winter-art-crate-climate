@@ -16,3 +16,7 @@ sealed 的合成体记录各箱与对应子件。没有安全温度阈值应用�
 GET /observations 按 stream 指定资料中顶层数组，cursor 为已读取条数，size 为页长（1 至 100）。响应包含原 records、下一游标 next 与 complete。游标仅反映传输位置，同一游标重复读取不会推进任何设备动作。
 
 POST /receipt 接收含 id、payload 的 JSON，先把收到的对象输出到终端，再以 HTTP 202 回同 id 的 received。该回执仅证明字节已收到，真实现场与业务进度分别由各端资料给出。
+
+## 交付场景来件
+
+handover-scenario.json 单独用来联调。prefix 按数组顺序到达，branches 中的两组后续只分别发生。下一跳只剩实际独立一个箱位，两个场地不能同时使用。替件只有现场同意和在位都能查到后才能给实际展点。两条路线要保留已到 X1 的物证，并分别追查现场搭建、暂缓及下一票能否实际接箱。
